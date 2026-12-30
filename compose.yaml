@@ -1,0 +1,57 @@
+name: pulse
+
+services:
+  web:
+    build: .
+    image: ${DOCKERHUB_USER}/pulse:v1
+    ports:
+      - "127.0.0.1:8080:5000"
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - pulse-network
+
+  checker:
+    image: ${DOCKERHUB_USER}/pulse:v1
+    command: ["python", "checker.py"]
+    environment:
+      DB_PASSWORD: ${DB_PASSWORD}
+      CHECK_INTERVAL: 10
+    depends_on:
+      web:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - pulse-network
+
+  database:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pulse
+      POSTGRES_USER: pulse
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - pulse-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pulse -d pulse"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+    networks:
+      - pulse-network
+
+volumes:
+  pulse-data:
+
+networks:
+  pulse-network:

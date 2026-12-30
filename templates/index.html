@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulse</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1><span class="logo"></span>Pulse</h1>
+      <p>Know when your websites go down.</p>
+    </div>
+    <div id="overall" class="pill">Loading</div>
+  </header>
+
+  <main>
+    <section class="stats">
+      <div class="card"><span>Monitors</span><strong id="total">0</strong></div>
+      <div class="card"><span>Down now</span><strong id="down">0</strong></div>
+      <div class="card"><span>Average response</span><strong id="average">-</strong></div>
+    </section>
+
+    <form id="add-form" class="card">
+      <input id="name" placeholder="Name, e.g. My portfolio" maxlength="40" required>
+      <input id="url" type="url" placeholder="https://example.com" required>
+      <button>Add monitor</button>
+      <p id="error"></p>
+    </form>
+
+    <section id="monitors" class="grid"></section>
+
+    <section class="card">
+      <h2>Incidents</h2>
+      <ul id="incidents"></ul>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
