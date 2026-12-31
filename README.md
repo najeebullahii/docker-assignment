@@ -2,7 +2,7 @@
 
 Pulse is a small website uptime monitor. You add a website, it checks it every 10 seconds, draws the response times and records when the site goes down and when it comes back.
 
-![Pulse dashboard](screenshots/app-running2.png)
+![Pulse dashboard](screenshots/app-running.png)
 
 Docker Hub: https://hub.docker.com/r/najeebullahii/pulse
 
